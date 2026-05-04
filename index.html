@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediGuide AI Health Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-backdrop"></div>
+
+  <section id="landingScreen" class="landing-shell">
+    <header class="topbar">
+      <div class="brand-mark">MediGuide</div>
+      <nav class="top-links">
+        <a href="#features">Features</a>
+        <a href="#trust">Trust</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Patient AI Assistant</p>
+        <h1>Your personal AI health assistant</h1>
+        <p class="hero-text">
+          Ask health questions, explore symptom guidance, review precautions, and keep your conversations saved with a real backend.
+        </p>
+
+        <div class="hero-actions">
+          <a class="hero-link primary" href="#loginCard">Get Started</a>
+          <a class="hero-link secondary" href="#features">Explore Features</a>
+        </div>
+
+        <div class="trust-row" id="trust">
+          <div class="trust-chip">Guidance-first</div>
+          <div class="trust-chip">MongoDB saved sessions</div>
+          <div class="trust-chip">Voice input and output</div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <strong>3</strong>
+            <span>patient dashboards</span>
+          </article>
+          <article class="stat-card">
+            <strong>8+</strong>
+            <span>symptom categories</span>
+          </article>
+          <article class="stat-card">
+            <strong>24/7</strong>
+            <span>assistant access</span>
+          </article>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img
+          src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80"
+          alt="Doctor reviewing patient details on a hospital tablet"
+        >
+        <div class="floating-card">
+          <p class="floating-title">AI Assistant Preview</p>
+          <p class="floating-line">Possible conditions</p>
+          <p class="floating-line">Precautions</p>
+          <p class="floating-line">Home care guidance</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="feature-band">
+      <article class="feature-card">
+        <h2>Symptom guidance</h2>
+        <p>Structured explanations, precautions, red flags, and home-care ideas for common symptom groups.</p>
+      </article>
+      <article class="feature-card">
+        <h2>Session history</h2>
+        <p>User login and chat sessions are saved through Express and MongoDB instead of disappearing on refresh.</p>
+      </article>
+      <article class="feature-card">
+        <h2>Voice workflow</h2>
+        <p>Speak your symptoms, clear input instantly, and hear the assistant response aloud when voice is on.</p>
+      </article>
+    </section>
+
+    <section id="loginCard" class="login-panel">
+      <div class="login-side">
+        <h2>Start your secure health session</h2>
+        <p>Use your name and email to create a patient session, then continue inside the assistant workspace.</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <label for="nameInput">Your name</label>
+        <input id="nameInput" type="text" placeholder="Enter your name" required>
+
+        <label for="emailInput">Email</label>
+        <input id="emailInput" type="email" placeholder="Enter your email" required>
+
+        <button type="submit" class="primary-button">Enter Assistant</button>
+        <p id="loginStatus" class="status-text"></p>
+        <p id="launchHint" class="status-text"></p>
+      </form>
+    </section>
+  </section>
+
+  <main id="appShell" class="app-shell app-hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge">MG</div>
+        <div>
+          <h2>MediGuide</h2>
+          <p id="currentUserLabel">Patient workspace</p>
+        </div>
+      </div>
+
+      <div class="dashboard-nav">
+        <button class="nav-btn active" data-dashboard="assistantDashboard" type="button">Assistant</button>
+        <button class="nav-btn" data-dashboard="medicineDashboard" type="button">Medicine</button>
+        <button class="nav-btn" data-dashboard="contactDashboard" type="button">Contact Us</button>
+      </div>
+
+      <div class="sidebar-photo">
+        <img
+          src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&q=80"
+          alt="Doctor team in a clinical workspace"
+        >
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Quick topics</h3>
+        <div class="topic-grid">
+          <button class="topic-btn" data-topic="I have a fever and body ache">Fever</button>
+          <button class="topic-btn" data-topic="I have cough and sore throat">Cough</button>
+          <button class="topic-btn" data-topic="I have a headache and dizziness">Headache</button>
+          <button class="topic-btn" data-topic="I have stomach pain and vomiting">Stomach</button>
+          <button class="topic-btn" data-topic="I have skin rash and itching">Skin</button>
+          <button class="topic-btn" data-topic="I feel anxious and cannot sleep">Stress</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <section id="assistantDashboard" class="dashboard-panel active">
+        <header class="panel-header">
+          <div>
+            <p class="eyebrow">Assistant Dashboard</p>
+            <h1>AI Health Assistant</h1>
+            <p class="panel-subtitle">Saved symptom guidance with safer health education and session history.</p>
+          </div>
+          <div class="panel-actions">
+            <button id="voiceToggle" class="chip-button" type="button" aria-pressed="true">Voice On</button>
+            <span id="apiStatus" class="status-pill">API ready</span>
+          </div>
+        </header>
+
+        <div class="notice">
+          This assistant offers educational guidance only. It does not provide official diagnosis, prescriptions, or emergency treatment decisions.
+        </div>
+
+        <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+
+        <form id="chatForm" class="chat-form">
+          <input
+            id="userInput"
+            type="text"
+            autocomplete="off"
+            placeholder="Describe your symptom, duration, and severity..."
+            aria-label="Type your health question"
+            required
+          >
+          <button id="micButton" class="secondary-button" type="button">Mic</button>
+          <button id="clearInputButton" class="secondary-button ghost" type="button">Clear</button>
+          <button type="submit" class="primary-button">Send</button>
+        </form>
+      </section>
+
+      <section id="medicineDashboard" class="dashboard-panel">
+        <header class="panel-header">
+          <div>
+            <p class="eyebrow">Medicine Dashboard</p>
+            <h1>Medicine Safety and Precautions</h1>
+            <p class="panel-subtitle">Indian official sources and medication-safety reminders.</p>
+          </div>
+        </header>
+
+        <div class="dashboard-scroll">
+          <div class="info-grid">
+            <article class="info-card">
+              <h2>Antibiotic caution</h2>
+              <p>Antibiotics should be used only on qualified clinical advice. They are not the right answer for every cough, cold, fever, or sore throat.</p>
+              <a class="safe-link" href="https://ncdc.mohfw.gov.in/includes/About/CentresAndDivision/amr.php" target="_blank" rel="noreferrer">NCDC AMR awareness</a>
+            </article>
+
+            <article class="info-card">
+              <h2>Essential medicine guidance</h2>
+              <p>Use official medicine references for awareness and rational use, not for self-prescribing treatment plans.</p>
+              <a class="safe-link" href="https://www.cdsco.gov.in/opencms/opencms/en/consumer/Essential-Medicines/" target="_blank" rel="noreferrer">CDSCO Essential Medicines</a>
+              <a class="safe-link" href="https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf" target="_blank" rel="noreferrer">National List of Essential Medicines 2022</a>
+            </article>
+
+            <article class="info-card">
+              <h2>General safety</h2>
+              <p>Check allergies, pregnancy status, kidney or liver disease, age limits, and medicine interactions before taking any drug.</p>
+              <a class="safe-link" href="https://www.mohfw.gov.in/%26lang%3Den" target="_blank" rel="noreferrer">MoHFW health updates</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contactDashboard" class="dashboard-panel">
+        <header class="panel-header" id="contact">
+          <div>
+            <p class="eyebrow">Contact Dashboard</p>
+            <h1>Contact Us</h1>
+            <p class="panel-subtitle">Project ownership and public contact details.</p>
+          </div>
+        </header>
+
+        <div class="dashboard-scroll">
+          <article class="contact-card">
+            <h2>Developer Info</h2>
+            <p><strong>Developed by:</strong> Mohd Suhail Malik</p>
+            <p><strong>Gmail:</strong> <a href="mailto:mohdsuhailmalik99@gmail.com">mohdsuhailmalik99@gmail.com</a></p>
+            <p><strong>GitHub:</strong> <a href="https://github.com/Suhail158" target="_blank" rel="noreferrer">github.com/Suhail158</a></p>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
